@@ -139,7 +139,7 @@
     document.documentElement.addEventListener('pointerleave',fade);window.addEventListener('blur',fade);
   }
   // 采用项目本身的图片，而非统一图标。
-  const shots={'case-xhs.html':'xhs-profile-wall.jpg','case-ipr.html':'ip-geographical-cover.jpg','case-cs.html':'cs-selected-cover.jpg','case-market.html':'tt-03-ar-result.jpg','case-wechat.html':'law-baijiahao-cover.jpg','case-committee.html':'committee-2024.jpg'};
+  const shots={'case-xhs.html':'xhs-profile-wall.jpg','case-ipr.html':'ip-geographical-cover.jpg','case-cs.html':'cs-cover-9548dd3a.png','case-market.html':'tt-03-ar-result.jpg','case-wechat.html':'law-baijiahao-cover.jpg','case-committee.html':'committee-2024.jpg'};
   document.querySelectorAll('.case-card, .experience-link').forEach(a=>{
     const box=a.querySelector('.case-thumb'),name=shots[a.getAttribute('href')];if(!box||!name)return;
     const img=new Image();img.alt='';img.loading='lazy';img.src='assets/img/works/'+name;box.replaceChildren(img);
