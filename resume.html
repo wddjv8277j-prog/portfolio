@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吴笛 · 简历</title>
+<meta name="description" content="吴笛（DD）的简历：武汉大学马克思主义学院中国共产党历史专业，2027 届。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316a2c2'/%3E%3Cpath d='M16 5l3.2 7 7.6.9-5.7 5.1 1.6 7.5L16 21.6 9.3 25.5l1.6-7.5L5.2 12.9 12.8 12z' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #142044;
+    --soft: #505c79;
+    --line: #d5dbee;
+    --accent: #2847bd;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 20px 60px;
+    background: #eceeef;
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 16mm 16mm 14mm;
+    background: #fff;
+    box-shadow: 0 2px 18px rgba(0, 0, 0, .14);
+  }
+
+  .resume-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .resume-head h1 {
+    margin: 0;
+    font-family: "Songti SC", "SimSun", "Noto Serif SC", serif;
+    font-size: 25pt;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.1;
+  }
+
+  .resume-head h1 span {
+    margin-left: 6px;
+    font-family: Georgia, serif;
+    font-size: 13pt;
+    font-weight: 400;
+    letter-spacing: .2em;
+    color: var(--soft);
+  }
+
+  .resume-head .role {
+    padding-bottom: 3px;
+    font-size: 9.5pt;
+    letter-spacing: .06em;
+    color: var(--soft);
+    text-align: right;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 18px;
+    margin: 8px 0 0;
+    font-size: 9pt;
+    color: var(--soft);
+  }
+
+  .contact-row b { color: var(--ink); font-weight: 500; }
+
+  section { margin-top: 13px; }
+
+  h2 {
+    margin: 0 0 7px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--line);
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: .16em;
+    color: var(--accent);
+  }
+
+  .item { margin-bottom: 9px; }
+  .item:last-child { margin-bottom: 0; }
+
+  .item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .item-top .t { font-weight: 700; font-size: 10.5pt; }
+
+  .item-top .d {
+    flex: none;
+    font-size: 8.5pt;
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-sub {
+    font-size: 9pt;
+    color: var(--soft);
+    margin-top: 1px;
+  }
+
+  ul { margin: 3px 0 0; padding-left: 15px; }
+  li { margin-bottom: 2px; }
+  li::marker { color: var(--accent); }
+
+  .lead {
+    margin: 0;
+    font-size: 9.6pt;
+  }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 6px 10px;
+    font-size: 9.3pt;
+  }
+
+  .skill-row dt { color: var(--soft); }
+  .skill-row dd { margin: 0; }
+
+  .tag {
+    display: inline-block;
+    margin: 0 4px 3px 0;
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    font-size: 8.6pt;
+    color: var(--soft);
+  }
+
+  .toolbar {
+    width: 210mm;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 9pt;
+    color: #4a5256;
+  }
+
+  .toolbar a {
+    color: #0f7d96;
+    text-decoration: none;
+    border-bottom: 1px solid #9fd0dc;
+  }
+
+  .toolbar button {
+    padding: 6px 14px;
+    border: 1px solid #0f7d96;
+    border-radius: 3px;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 9pt;
+    cursor: pointer;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  @media screen and (max-width:840px) {
+    body{padding:16px 0;background:#f8f7f3;overflow-wrap:anywhere}
+    .sheet,.toolbar{width:100%;padding:18px;box-shadow:none}
+    .resume-head,.item-top,.toolbar{flex-wrap:wrap;gap:8px}
+    .item-top .d{max-width:100%}
+  }
+  @media print {
+    body {
+      padding: 0;
+      background: #fff;
+      font-size: 10pt;
+    }
+    .sheet {
+      width: auto;
+      min-height: auto;
+      margin: 0;
+      padding: 14mm 15mm;
+      box-shadow: none;
+    }
+    .toolbar { display: none; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <a href="assets/files/wudi-resume-1221.pdf" download="吴笛简历-13677368618.pdf">下载原版简历 PDF</a>
+  <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+</div>
+
+<div class="sheet">
+
+  <header class="resume-head">
+    <h1>吴笛<span>DD</span></h1>
+    <div class="role">2027 届 · 武汉大学 马克思主义学院</div>
+  </header>
+
+  <div class="contact-row">
+    <span><b>邮箱</b> 13677368618@163.com</span>
+    <span><b>电话</b> 13677368618</span>
+    <span><b>城市</b> 现居武汉 · 可远程</span>
+    <span><b>到岗</b> 可即时到岗 · 每周可到岗 5 天 · 实习 6 个月以上</span>
+    <span><b>政治面貌</b> 预备党员</span>
+  </div>
+
+  <section>
+    <h2>基本情况</h2>
+    <p class="lead">武汉大学马克思主义学院中国共产党历史专业 2027 届本科，预备党员。GPA 3.92 / 4.0，专业排名 1 / 41；CET-6 543、CET-4 604。可即时到岗，每周可到岗 5 天，实习 6 个月以上。</p>
+  </section>
+
+  <section>
+    <h2>教育背景</h2>
+    <div class="item">
+      <div class="item-top">
+        <span class="t">武汉大学 马克思主义学院 · 中国共产党历史（本科）</span>
+        <span class="d">2023.09 — 2027.06</span>
+      </div>
+      <div class="item-sub">GPA 3.92 / 4.0，专业排名 1 / 41。相关课程：多媒体与虚拟现实（96）、企业文化（94）、党务管理（92）。</div>
+    </div>
+  </section>
+  <section>
+    <h2>内容与运营经历</h2>
+    <div class="item">
+      <div class="item-top">
+        <span class="t">小红书个人账号运营 · DDDDD</span>
+        <span class="d">2026.12.04 — 至今</span>
+      </div>
+      <ul>
+        <li>从零独立运营 Pinterest 风审美设计账号，负责选题、图文制作、封面与标题、发布互动和数据复盘，日更 1–2 篇。对三类选题做 A/B 测试，按互动率复盘，以色彩搭配为主线、情绪向为补充。</li>
+        <li>零投流下，近 30 天观看、涨粉、访客、发布、互动五项指标均超过 99% 同类创作者。累计观看 3.4 万次、赞藏 6,000+、粉丝 200+，单条最高 1 万+ 浏览、1,500+ 赞。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-top">
+        <span class="t">湖北省知识产权局 · 宣传视频剪辑</span>
+        <span class="d">2026.01 — 2026.03</span>
+      </div>
+      <ul>
+        <li>独立完成活动宣传视频脚本撰写、素材梳理、现场采访拍摄与后期剪辑全流程，制作约 3 分钟采访成片，发布于微信视频号与抖音号。</li>
+        <li>对接省局和受访者双方审核，根据反馈逐镜排查品牌名称及 Logo 露出，核对采访表述与内容导向，多轮修改定稿。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-top">
+        <span class="t">自由职业 · 创赛视觉设计</span>
+        <span class="d">2025.07 — 至今</span>
+      </div>
+      <ul>
+        <li>从需求沟通到交付，承接路演、项目申请类全套视觉定制，包括 PPT、视频剪辑、动图、科研绘图复现、海报展板及现场物料。</li>
+        <li>为校内师生及转介的校外客户设计项目 Logo，将项目主视觉延展至路演和展位场景。累计交付 4 单，收入 6,000+ 元。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-top">
+        <span class="t">中国联通「通通」IP 春节整合营销策划案 · 项目视觉设计</span>
+        <span class="d">2025.05 — 2025.06</span>
+      </div>
+      <ul>
+        <li>负责「通通」春节主视觉设计，绘制 5 张文创产品示意图、3 张 H5 界面示意图和 8 张活动场景效果图，独立完成 30 页提案排版。</li>
+        <li>参与抖音手势挑战赛、非遗传承人直播、H5 抽菜谱等 8 项活动策划，主导其中 1 项玩法设计，根据预算测算删减 2 个高成本环节。作品获大广赛全国优秀奖、湖北省二等奖。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-top">
+        <span class="t">国家社科基金重点项目《民法典适用中的国家利益保护问题研究》· 项目组宣传</span>
+        <span class="d">2024.09 — 2025.06</span>
+      </div>
+      <ul>
+        <li>独立完成 4 篇活动报道文案撰写与公众号排版发布，累计阅读 2 万+，在看与点赞合计 2,000+；另撰写 2 篇项目报道，经编辑审校后发布至中国网、中教网等平台。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>校园经历</h2>
+    <div class="item">
+      <div class="item-top">
+        <span class="t">武汉大学校团委创业促进中心 · 创新大赛比赛项目组干事</span>
+        <span class="d">2023.09 — 2025.06</span>
+      </div>
+      <ul>
+        <li>负责 5 场校赛报名、评委对接、赛程与现场，其中 4 次独立负责一个分赛道；承担官网报名审核及赛后配合党委、学工部登记。</li>
+        <li>推动官网报名材料改为每日流动审核，整理报名审核流程、常见问题与注意事项文档并在组内推广，后续 2 届赛事沿用；统筹培训 20 余场（8 场主要负责人），直接服务学生 600 余人；连续一年负责推文配图。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>技能</h2>
+    <dl class="skill-row">
+      <dt>内容</dt>
+      <dd>选题与脚本、人物采访与提问设计、推文撰写与公众号排版、短视频剪辑与字幕、评论区互动</dd>
+      <dt>视觉</dt>
+      <dd>PowerPoint 制作、信息结构梳理、图表与科研绘图、活动主视觉与延展设计、视频剪辑、动图及整册排版</dd>
+      <dt>工具</dt>
+      <dd>
+        <span class="tag">PowerPoint</span><span class="tag">Excel</span><span class="tag">秀米</span><span class="tag">135 编辑器</span>
+      </dd>
+      <dt>设计与视频</dt><dd>熟练使用 Canva、Photoshop、Illustrator、剪映和 Premiere，熟悉 After Effects；掌握图像处理、分镜、剪辑、字幕包装与调色。</dd>
+      <dt>AI 工具</dt><dd>即梦、小云雀：提示词优化、图像生成、局部重绘与视觉素材制作；有 Vibe Coding 项目协作经验。</dd>
+      <dt>语言</dt><dd>普通话二级乙等，CET-6 543，英语可作为工作语言。</dd>
+      <dt>协作</dt>
+      <dd>赛程与现场对接、报名审核与流程梳理、培训统筹、跨团队沟通与分歧协调</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2><span class="section-bullet">荣誉奖项</span></h2>
+    <ul>
+      <li>国家奖学金（国家级，2024–2025 学年）。</li>
+      <li>中国国际大学生创新大赛 全国金奖（核心成员，主要视觉设计）。</li>
+      <li>「挑战杯」全国大学生课外学术科技作品竞赛 全国二等奖（核心成员，主要视觉设计）。</li>
+    </ul>
+  </section>
+
+</div>
+
+</body>
+</html>

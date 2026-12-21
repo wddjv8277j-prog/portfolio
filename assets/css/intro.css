@@ -1,0 +1,223 @@
+/* ============================================================
+   intro.css — 开场封面（扉页 / 创刊号）
+   质感背景图 + 编辑排版体系，两阶段点击：
+   点击 1 → WUDI 下方显现四个等大词卡（逐列对齐）
+   点击 2 → 淡出退场 → 进入首页
+   WUDI 用 Newsreader 衬线渲染，纸飞机光标保留。
+   ============================================================ */
+
+@import url("edition.css");
+@import url("print-studio.css");
+@import url("fluid.css");
+
+html.intro-pending body { visibility: hidden; }
+
+:root {
+  --intro-ink: #102f4b;
+  --intro-paper: #f2f6f9;
+  --intro-sky: #7fb9d4;
+  --intro-serif: "Newsreader", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --intro-sans: "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --intro-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  background: var(--intro-ink) url("../img/cover-bg.jpg") center center / cover no-repeat;
+  cursor: url("../img/plane-cursor.svg") 28 28, pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity .6s var(--intro-ease), visibility .6s;
+}
+.intro-overlay.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* 动态背景：用户提供的 WUDI 天空视频铺满封面 */
+.intro-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+
+/* 全局压暗 + 底部渐深，保证文字可读、聚焦中央 */
+.intro-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* 只保留极轻的边缘压暗，充分露出视频原有的蓝色与云层 */
+  background: linear-gradient(180deg, rgba(6, 26, 46, .12) 0%, transparent 16%, transparent 78%, rgba(6, 26, 46, .26) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- 四角定位标记 crop marks ---------- */
+.intro-crops { position: absolute; inset: clamp(20px, 3.2vw, 46px); z-index: 2; pointer-events: none; }
+.intro-crop { position: absolute; width: 18px; height: 18px; border-color: rgba(242, 246, 249, .42); border-style: solid; }
+.intro-crop.tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.intro-crop.tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.intro-crop.bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.intro-crop.br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* ---------- 中央报头区 ---------- */
+.intro-center {
+  position: absolute;
+  z-index: 3;
+  left: 0; right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+/* 上方引导语 + 两侧细线 */
+.intro-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(14px, 2.2vh, 26px);
+}
+.intro-kicker .k-line { width: clamp(30px, 5vw, 74px); height: 1px; background: rgba(242, 246, 249, .5); }
+.intro-kicker .k-text {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 300;
+  font-size: clamp(14px, 1.5vw, 20px);
+  letter-spacing: .42em;
+  text-indent: .42em;
+  color: rgba(242, 246, 249, .9);
+}
+/* WUDI 报头：Newsreader 衬线，字距收紧，字重轻，显精致 */
+.intro-title {
+  font-family: var(--intro-serif);
+  font-weight: 400;
+  font-size: clamp(5rem, 17vw, 15rem);
+  line-height: .9;
+  letter-spacing: -.02em;
+  color: var(--intro-paper);
+  text-shadow: 0 2px 40px rgba(8, 26, 42, .28);
+  margin: 0;
+}
+
+/* 宽屏：视频画面本身已含「她是这样的 / WUDI」，隐藏 DOM 报头避免重影 */
+@media (min-width: 681px) and (min-aspect-ratio: 5/4) {
+  .intro-center { display: none; }
+}
+
+/* ---------- 四词卡：与 WUDI 逐列对齐的等宽网格 ---------- */
+.intro-words {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 63%;
+  transform: translateX(-50%);
+  width: min(54vw, 760px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.6vw, 22px);
+  pointer-events: none;
+}
+.intro-word {
+  min-width: 0;
+  padding: clamp(8px, 1.4vh, 14px) 8px 2px;
+  text-align: center;
+  color: var(--intro-paper);
+  opacity: 0;
+  transform: translate(var(--tx, 0), 16px);
+  transition: opacity .55s var(--intro-ease), transform .6s var(--intro-ease);
+  will-change: opacity, transform;
+}
+.intro-word .num {
+  display: block;
+  font-family: var(--intro-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .24em;
+  color: var(--intro-sky);
+  margin-bottom: 8px;
+}
+.intro-word .term {
+  display: block;
+  font-family: var(--intro-serif);
+  font-weight: 400;
+  font-size: clamp(14px, 1.35vw, 20px);
+  line-height: 1.15;
+  letter-spacing: .01em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px rgba(8, 26, 42, .5);
+}
+.intro-overlay.revealed .intro-word { opacity: 1; transform: translate(var(--tx, 0), 0); }
+.intro-overlay.revealed .intro-word.w1 { transition-delay: .05s; }
+.intro-overlay.revealed .intro-word.w2 { transition-delay: .15s; }
+.intro-overlay.revealed .intro-word.w3 { transition-delay: .25s; }
+.intro-overlay.revealed .intro-word.w4 { transition-delay: .35s; }
+
+/* 宽屏：词卡按视频里 WUDI 四个字母的中心单独定位（left/top 由 intro.js 计算） */
+@media (min-width: 681px) and (min-aspect-ratio: 5/4) {
+  .intro-words { display: block; left: 0; width: 100%; transform: none; }
+  .intro-word { position: absolute; top: 0; }
+}
+
+/* ---------- 底部页码 / 点击提示 ---------- */
+.intro-cue {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(18px, 2.6vh, 34px);
+  transform: translateX(-50%);
+  text-align: center;
+  color: var(--intro-paper);
+  text-shadow: 0 1px 10px rgba(4, 26, 46, .5);
+  pointer-events: none;
+}
+.intro-cue .cue-main {
+  font-family: var(--intro-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .34em;
+  text-indent: .34em;
+}
+.intro-cue .cue-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 11px;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  letter-spacing: .2em;
+  opacity: .78;
+}
+.intro-cue .cue-dot { width: 4px; height: 4px; background: var(--intro-paper); border-radius: 50%; opacity: .7; }
+/* 出词后提示保持全亮，确保两阶段引导始终可见 */
+.intro-overlay.revealed .intro-cue { opacity: 1; }
+
+/* ---------- 竖屏 / 窄屏：2×2 布局 ---------- */
+@media (max-aspect-ratio: 5/4), (max-width: 680px) {
+  /* 竖屏视频会把画面里的 WUDI 裁掉，改为模糊视频 + DOM 报头 */
+  .intro-video { filter: blur(30px) brightness(.6) saturate(.9); transform: scale(1.12); }
+  .intro-center { top: 47%; }
+  .intro-title { font-size: clamp(4rem, 24vw, 9rem); }
+  .intro-kicker .k-text { font-size: 13px; letter-spacing: .3em; text-indent: .3em; }
+  .intro-kicker .k-line { width: 26px; }
+  .intro-words {
+    width: min(88vw, 460px);
+    top: auto;
+    bottom: 15%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .intro-word { padding: 12px 8px; }
+  .intro-word .term { font-size: 14px; }
+}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  .intro-word, .intro-overlay { transition-duration: .01ms !important; }
+}

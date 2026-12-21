@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吴笛 DD · 云端编辑部 | 运营作品集</title>
+<meta name="description" content="吴笛 DD，2026届运营方向毕业生。一本关于内容的个人刊物。">
+<meta name="theme-color" content="#F4F8FB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   云端编辑部 · Editorial Sky
+   冷调出版物 / 一根贯穿的细线 / 大呼吸留白
+   ========================================================= */
+:root{
+  --ink:#123A5C;        /* 墨蓝 */
+  --cloud:#F4F8FB;      /* 云白 */
+  --sky:#3E8FB8;        /* 天青 */
+  --n1:#E8EDF2;
+  --n2:#A9B6C2;
+  --n3:#5C6B78;
+  --n4:#1E2A35;
+  --line:rgba(18,58,92,.16);
+  --line-strong:rgba(18,58,92,.32);
+  --serif:"Newsreader","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"Geist","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cloud);
+  color:var(--n4);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  cursor:url("../assets/img/plane-cursor.svg") 28 28,pointer;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:url("../assets/img/plane-cursor.svg") 28 28,pointer;}
+::selection{background:var(--sky);color:#fff;}
+
+/* ---------- 固定对比控件 ---------- */
+.demo-bar{
+  position:fixed;top:18px;right:18px;z-index:200;
+  display:flex;align-items:center;gap:10px;
+  padding:7px 8px 7px 14px;
+  background:rgba(244,248,251,.92);
+  border:1px solid var(--line-strong);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.demo-tag{
+  font-size:12px;letter-spacing:.06em;color:var(--ink);
+  white-space:nowrap;
+}
+.demo-tag::before{
+  content:"";display:inline-block;width:6px;height:6px;
+  border:1px solid var(--sky);margin-right:9px;vertical-align:1px;
+}
+.demo-btn{
+  min-height:44px;padding:0 15px;
+  font-size:12px;letter-spacing:.04em;
+  color:var(--ink);background:transparent;
+  border:1px solid var(--line-strong);
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+  white-space:nowrap;
+}
+.demo-btn:hover{background:var(--ink);color:var(--cloud);border-color:var(--ink);}
+.demo-btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px;}
+
+/* =========================================================
+   引导屏
+   ========================================================= */
+.guide{
+  position:fixed;inset:0;z-index:100;overflow:hidden;
+  background:var(--ink);
+  cursor:url("../assets/img/plane-cursor.svg") 28 28,pointer;
+  -webkit-user-select:none;user-select:none;
+  transition:opacity .6s ease,visibility .6s;
+}
+.guide.leaving{opacity:0;visibility:hidden;pointer-events:none;}
+.guide video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center center;display:block;
+}
+/* 底部极淡压暗，保证提示可读，不触碰 WUDI 主体 */
+.guide::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:22%;
+  background:linear-gradient(180deg,transparent,rgba(18,58,92,.28));
+  pointer-events:none;z-index:1;
+}
+
+/* 词条卡 */
+.words{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.word{
+  position:absolute;
+  transform:translate(-50%,-50%) translateY(18px);
+  opacity:0;
+  min-width:104px;
+  padding:9px 16px 11px;
+  text-align:center;
+  border:1px solid rgba(244,248,251,.55);
+  background:rgba(18,58,92,.52);
+  backdrop-filter:blur(10px) saturate(1.1);
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);
+  color:var(--cloud);
+  transition:opacity .5s ease,transform .6s cubic-bezier(.2,.75,.3,1);
+  will-change:opacity,transform;
+}
+.word .num{
+  display:block;font-family:var(--sans);font-size:11px;font-weight:500;
+  line-height:1;letter-spacing:.22em;
+  color:rgba(244,248,251,.78);margin-bottom:7px;
+}
+.word .term{
+  display:block;font-family:var(--serif);font-weight:400;
+  font-size:clamp(15px,1.35vw,19px);line-height:1.05;letter-spacing:.01em;
+  text-transform:lowercase;
+}
+.guide.revealed .word{opacity:1;transform:translate(-50%,-50%) translateY(0);}
+.guide.revealed .word.w1{transition-delay:.06s;}
+.guide.revealed .word.w2{transition-delay:.18s;}
+.guide.revealed .word.w3{transition-delay:.30s;}
+.guide.revealed .word.w4{transition-delay:.42s;}
+
+/* 竖屏：词条改为居中目录式排布，避免被横向裁切推出画面 */
+.guide.tall .words{
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
+  gap:12px;padding:0 24px;top:auto;bottom:11%;
+}
+.guide.tall .word{
+  position:relative;left:auto!important;top:auto!important;
+  transform:translateY(18px);
+}
+.guide.tall.revealed .word{transform:translateY(0);}
+
+/* 中央提示 */
+.cue{
+  position:absolute;left:50%;bottom:clamp(26px,6vh,64px);
+  transform:translateX(-50%);z-index:3;text-align:center;
+  color:var(--cloud);pointer-events:none;
+}
+.cue .cue-main{
+  font-family:var(--sans);font-size:12px;font-weight:500;
+  letter-spacing:.34em;text-indent:.34em;
+}
+.cue .cue-rule{
+  display:block;width:34px;height:1px;margin:12px auto 10px;
+  background:rgba(244,248,251,.7);
+}
+.cue .cue-sub{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:rgba(244,248,251,.82);}
+.cue .cue-dot{
+  display:inline-block;width:4px;height:4px;border-radius:50%;
+  background:var(--cloud);margin:0 8px 2px;
+  animation:breathe 1.8s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.25}50%{opacity:1}}
+.guide.revealed .cue{opacity:.55;}
+
+/* =========================================================
+   首页
+   ========================================================= */
+.home{min-height:100vh;}
+
+/* 左侧极简细线导航 */
+.side-nav{
+  position:fixed;top:0;left:0;bottom:0;width:224px;z-index:50;
+  background:var(--cloud);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:38px 30px 32px;
+}
+.brand{display:block;}
+.brand-name{
+  display:block;font-family:var(--serif);font-weight:500;
+  font-size:22px;line-height:1.1;letter-spacing:.01em;color:var(--ink);
+}
+.brand-sub{
+  display:block;margin-top:8px;font-family:var(--sans);
+  font-size:12px;letter-spacing:.14em;color:var(--n3);text-transform:uppercase;
+}
+.nav{list-style:none;margin:46px 0 0;padding:0;}
+.nav li{margin:0;}
+.nav a{
+  position:relative;display:flex;align-items:center;
+  min-height:44px;padding:6px 0;
+  font-size:14px;color:var(--n3);letter-spacing:.03em;
+  transition:color .25s ease;
+}
+.nav a .en{
+  margin-left:auto;font-size:10px;letter-spacing:.12em;
+  color:var(--n2);text-transform:uppercase;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:7px;width:0;height:1px;
+  background:var(--ink);transition:width .35s cubic-bezier(.2,.7,.3,1);
+}
+.nav a:hover{color:var(--ink);}
+.nav a:hover::after{width:26px;}
+.nav a.active{color:var(--ink);}
+.nav a.active::after{width:100%;}
+.nav a:focus-visible{outline:2px solid var(--sky);outline-offset:4px;}
+
+.side-foot{border-top:1px solid var(--line);padding-top:20px;}
+.status{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--n3);letter-spacing:.05em;}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--sky);}
+.side-mail{
+  display:inline-block;margin-top:12px;font-size:12px;
+  color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:2px;
+}
+
+/* 主区 */
+.main{margin-left:224px;padding:0 clamp(28px,6vw,104px) 90px;}
+.inner{max-width:1000px;margin:0 auto;}
+
+/* 页眉 running head */
+.running-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:36px 0 14px;font-family:var(--sans);
+  font-size:12px;letter-spacing:.18em;color:var(--n3);text-transform:uppercase;
+}
+.hair{height:1px;background:var(--line-strong);border:0;margin:0;}
+
+/* 标题区 */
+.hero{padding:clamp(52px,8vw,110px) 0 30px;}
+.kicker{
+  display:flex;align-items:center;gap:14px;
+  font-size:12px;letter-spacing:.2em;color:var(--n3);text-transform:uppercase;
+}
+.kicker .bar{width:30px;height:1px;background:var(--sky);}
+h1{
+  margin:26px 0 0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.6rem,6vw,5rem);line-height:1.04;
+  letter-spacing:-.02em;color:var(--ink);
+}
+.lead{
+  max-width:640px;margin:28px 0 0;
+  font-family:var(--serif);font-size:clamp(17px,1.7vw,20px);
+  line-height:1.9;color:var(--n4);font-weight:400;
+}
+
+/* 引文 + 三格插画 */
+.feature{
+  display:grid;grid-template-columns:1fr 0.82fr;gap:clamp(40px,6vw,88px);
+  align-items:start;padding:50px 0 20px;
+}
+.pull{margin:0;}
+.pull .qmark{
+  font-family:var(--serif);font-size:56px;line-height:.6;
+  color:var(--sky);display:block;margin-bottom:14px;
+}
+.pull p{
+  margin:0;font-family:var(--serif);font-weight:300;
+  font-size:clamp(19px,2vw,25px);line-height:1.65;
+  color:var(--ink);letter-spacing:.005em;
+}
+.pull cite{
+  display:block;margin-top:24px;font-family:var(--sans);
+  font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--n3);
+}
+.pull cite::before{content:"";display:inline-block;width:22px;height:1px;background:var(--line-strong);vertical-align:middle;margin-right:10px;}
+.meta-note{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--n3);line-height:1.8;}
+.meta-note b{font-weight:500;color:var(--ink);}
+
+/* 三格插画热区（构图不改，只加编辑式细线装裱） */
+.collage{position:relative;max-width:430px;margin:0 auto;}
+.collage img{display:block;width:100%;height:auto;border:1px solid var(--line);}
+.czone{position:absolute;display:block;}
+.czone.about{left:0;top:0;width:46.3%;height:51%;}
+.czone.skills{left:0;top:51%;width:46.3%;height:49%;}
+.czone.work{left:46.3%;top:0;width:53.7%;height:100%;}
+.czone::before{
+  content:"";position:absolute;inset:5px;
+  border:1px solid var(--cloud);opacity:0;
+  transition:opacity .3s ease;pointer-events:none;
+}
+.czone:hover::before,.czone:focus-visible::before{opacity:.92;}
+.czone .ztag{
+  position:absolute;left:8px;bottom:8px;
+  display:flex;align-items:center;gap:7px;
+  padding:3px 7px;background:rgba(244,248,251,.9);
+  font-size:10px;letter-spacing:.08em;color:var(--ink);
+  white-space:nowrap;opacity:.86;transition:opacity .3s ease;
+}
+.czone:hover .ztag{opacity:1;}
+.czone .ztag i{width:4px;height:4px;background:var(--sky);border-radius:50%;}
+.czone:focus-visible{outline:2px solid var(--sky);outline-offset:-4px;}
+
+/* 区块通用 */
+.section{padding-top:clamp(56px,8vw,96px);}
+.section-head{
+  display:flex;align-items:baseline;gap:18px;
+  padding-bottom:18px;
+}
+.section-head h2{
+  margin:0;font-family:var(--sans);font-size:12px;font-weight:500;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--ink);white-space:nowrap;
+}
+.section-head .rule{flex:1;height:1px;background:var(--line-strong);}
+.section-head .aside{font-size:12px;letter-spacing:.1em;color:var(--n3);white-space:nowrap;}
+
+/* 案例列表 */
+.case{
+  position:relative;display:grid;grid-template-columns:78px 1fr;
+  gap:clamp(16px,3vw,38px);
+  padding:26px 0 28px;border-top:1px solid var(--line);
+}
+.case:last-child{border-bottom:1px solid var(--line);}
+.case-no{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(34px,4vw,52px);line-height:.9;
+  color:var(--n2);letter-spacing:-.02em;
+  transition:color .35s ease;
+}
+.case:hover .case-no{color:var(--sky);}
+.case-title{
+  display:block;font-family:var(--serif);font-weight:500;
+  font-size:clamp(18px,1.9vw,24px);line-height:1.4;color:var(--ink);
+}
+.case-meta{
+  display:block;margin-top:9px;font-size:12px;
+  letter-spacing:.08em;color:var(--n3);
+}
+.case-desc{
+  display:block;margin-top:10px;font-family:var(--serif);
+  font-size:16px;color:var(--n4);
+}
+.case-tags{
+  display:block;margin-top:14px;font-size:12px;
+  letter-spacing:.12em;color:var(--n3);text-transform:uppercase;
+}
+.case-tags span+span::before{content:"/";margin:0 9px;color:var(--n2);}
+.case-line{
+  position:absolute;left:0;bottom:-1px;height:1px;width:0;
+  background:var(--ink);transition:width .55s cubic-bezier(.2,.7,.3,1);
+}
+.case:hover .case-line,.case:focus-visible .case-line{width:100%;}
+.case:focus-visible{outline:2px solid var(--sky);outline-offset:6px;}
+
+/* Toolbox */
+.tools{list-style:none;margin:0;padding:4px 0 0;display:flex;flex-wrap:wrap;}
+.tools li{
+  font-size:13px;letter-spacing:.04em;color:var(--n4);
+  padding:8px 0;min-height:44px;display:flex;align-items:center;
+}
+.tools li+li::before{
+  content:"";width:1px;height:12px;background:var(--line-strong);
+  margin:0 18px;
+}
+
+/* 联系 */
+.contact{padding-top:clamp(56px,8vw,96px);}
+.contact p{
+  margin:0 0 22px;font-family:var(--serif);
+  font-size:clamp(17px,1.7vw,20px);color:var(--ink);
+}
+.link-row{display:flex;gap:34px;flex-wrap:wrap;}
+.text-link{
+  position:relative;display:inline-flex;align-items:center;
+  min-height:44px;font-size:14px;letter-spacing:.06em;color:var(--ink);
+}
+.text-link::after{
+  content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;
+  background:var(--ink);transform-origin:left;transform:scaleX(.28);
+  transition:transform .4s cubic-bezier(.2,.7,.3,1);
+}
+.text-link:hover::after{transform:scaleX(1);}
+.text-link:focus-visible{outline:2px solid var(--sky);outline-offset:4px;}
+
+/* 页脚 */
+.footer{
+  margin-top:clamp(64px,9vw,110px);
+  padding:22px 0 10px;border-top:1px solid var(--line-strong);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12px;letter-spacing:.1em;color:var(--n3);text-transform:uppercase;
+}
+.footer .wordmark{font-family:var(--serif);font-size:14px;letter-spacing:.14em;color:var(--ink);}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  .feature{grid-template-columns:1fr;gap:48px;}
+  .collage{max-width:380px;}
+}
+@media (max-width:760px){
+  .side-nav{
+    position:sticky;top:0;left:auto;bottom:auto;width:100%;
+    flex-direction:row;align-items:center;justify-content:space-between;
+    padding:0 20px;border-right:0;border-bottom:1px solid var(--line);
+    min-height:60px;
+  }
+  .brand-name{font-size:18px;}
+  .brand-sub{margin-top:2px;font-size:9px;}
+  .nav{display:flex;gap:18px;margin:0;overflow-x:auto;}
+  .nav a{font-size:13px;min-height:60px;}
+  .nav a .en,.side-foot{display:none;}
+  .nav a::after{bottom:14px;}
+  .main{margin-left:0;padding:0 20px 70px;}
+  .running-head{padding-top:26px;font-size:9px;}
+  .hero{padding-top:44px;}
+  .case{grid-template-columns:50px 1fr;gap:14px;}
+  .tools li+li::before{margin:0 12px;}
+}
+@media (max-width:520px){
+  .demo-bar{top:8px;right:8px;left:8px;gap:6px;padding:6px;}
+  .demo-tag{font-size:10px;}
+  .demo-tag::before{margin-right:6px;}
+  .demo-btn{min-height:44px;padding:0 10px;font-size:11px;}
+  .guide.tall .words{gap:9px;padding:0 14px;bottom:10%;}
+  .guide.tall .word{min-width:calc(50% - 5px);padding:7px 8px 9px;}
+  .guide.tall .word .term{font-size:14px;}
+  .cue .cue-main{font-size:10px;letter-spacing:.24em;text-indent:.24em;}
+  .case{grid-template-columns:38px 1fr;}
+  .case-no{font-size:30px;}
+  .case-tags{font-size:10px;}
+  .footer{font-size:10px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;}
+  .word,.cue .cue-dot,.case-line,.nav a::after{transition-duration:.01ms!important;animation:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 对比控件（固定在右上角） ===== -->
+<div class="demo-bar" role="group" aria-label="对比控件">
+  <span class="demo-tag">方向 A · 云端编辑部</span>
+  <button type="button" class="demo-btn" id="btnHome">查看首页 ↓</button>
+  <button type="button" class="demo-btn" id="btnReplay">重播引导</button>
+</div>
+
+<!-- ===== 首页（引导层下方） ===== -->
+<div class="home" id="home">
+
+  <aside class="side-nav" aria-label="站点导航">
+    <div>
+      <a class="brand" href="#home" aria-label="回到首页">
+        <span class="brand-name">吴笛 <span style="font-style:normal">DD</span></span>
+        <span class="brand-sub">Portfolio / 2026</span>
+      </a>
+      <ul class="nav">
+        <li><a href="#home" data-target="home" class="active">首页<span class="en">Index</span></a></li>
+        <li><a href="#about" data-target="about">关于我<span class="en">About</span></a></li>
+        <li><a href="#work" data-target="work">项目经历<span class="en">Work</span></a></li>
+        <li><a href="#toolbox" data-target="toolbox">个人技能<span class="en">Tools</span></a></li>
+        <li><a href="#contact" data-target="contact">联系我<span class="en">Contact</span></a></li>
+      </ul>
+    </div>
+    <div class="side-foot">
+      <div class="status"><i></i>求职中 · 杭州 / 可远程</div>
+      <a class="side-mail" href="mailto:wudi.dd@example.com">wudi.dd@example.com</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="inner">
+
+      <div class="running-head">
+        <span>WUDI — A PERSONAL ISSUE</span>
+        <span>NO. 01 / 2026</span>
+      </div>
+      <hr class="hair">
+
+      <!-- 标题 + 引文 + 三格插画 -->
+      <section class="hero" id="about">
+        <div class="kicker"><span class="bar"></span>封面故事 / Cover Story</div>
+        <h1>你好，我是吴笛</h1>
+        <p class="lead">2026届运营方向毕业生，现居杭州，可远程。这里放着几段真实的项目与校园经历，一份工具清单，还有一份可以随时下载的简历。</p>
+
+        <div class="feature">
+          <div class="pull">
+            <span class="qmark" aria-hidden="true">「</span>
+            <p>把内容当作作品，把每一次发布当作一次认真表达。六个月从2000粉做到1.2w，也让校媒公众号的打开率从3.1%升到9.6%——我相信好的内容有节奏，也相信数据会说话。」</p>
+            <cite>吴笛 DD · 运营方向</cite>
+            <div class="meta-note">
+              <b>WUDI</b> 是四个词的首字母：<b>Wise</b> / <b>Understanding</b> / <b>Dedicated</b> / <b>Inspiring</b>。这也是我想成为的内容人样子。
+            </div>
+          </div>
+
+          <figure class="collage" aria-label="三格插画导航">
+            <img src="../assets/img/hero-collage.jpg" alt="关于我、个人技能、项目经历三格插画">
+            <a class="czone about" href="#about" aria-label="关于我">
+              <span class="ztag"><i></i>ABOUT / 关于我</span>
+            </a>
+            <a class="czone skills" href="#toolbox" aria-label="个人技能">
+              <span class="ztag"><i></i>SKILLS / 个人技能</span>
+            </a>
+            <a class="czone work" href="#work" aria-label="项目经历">
+              <span class="ztag"><i></i>EXPERIENCE / 项目经历</span>
+            </a>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 案例列表 -->
+      <section class="section" id="work">
+        <div class="section-head">
+          <h2>Selected Work</h2>
+          <span class="rule"></span>
+          <span class="aside">精选经历 / 03</span>
+        </div>
+
+        <a class="case" href="#work">
+          <span class="case-no">01</span>
+          <span class="case-body">
+            <span class="case-title">品牌小红书：6个月，从2000粉到1.2w</span>
+            <span class="case-meta">2025.07 — 2026.01 · 实习项目</span>
+            <span class="case-desc">粉丝2000 → 12000 · 单篇最高26w曝光</span>
+            <span class="case-tags"><span>小红书</span><span>内容</span><span>增长</span></span>
+          </span>
+          <span class="case-line"></span>
+        </a>
+
+        <a class="case" href="#work">
+          <span class="case-no">02</span>
+          <span class="case-body">
+            <span class="case-title">校媒公众号改版：打开率从3.1%到9.6%</span>
+            <span class="case-meta">2025.03 — 2025.06 · 校园媒体</span>
+            <span class="case-desc">头条均读340 → 1050 · 取关率下降38%</span>
+            <span class="case-tags"><span>公众号</span><span>内容</span><span>改版</span></span>
+          </span>
+          <span class="case-line"></span>
+        </a>
+
+        <a class="case" href="#work">
+          <span class="case-no">03</span>
+          <span class="case-body">
+            <span class="case-title">3天校园市集：32个摊位，1800人次</span>
+            <span class="case-meta">2024.10 · 校园活动</span>
+            <span class="case-desc">预算8000元 · UGC210篇</span>
+            <span class="case-tags"><span>活动</span><span>社群</span><span>用户内容</span></span>
+          </span>
+          <span class="case-line"></span>
+        </a>
+      </section>
+
+      <!-- Toolbox -->
+      <section class="section" id="toolbox">
+        <div class="section-head">
+          <h2>Toolbox</h2>
+          <span class="rule"></span>
+          <span class="aside">日常工具</span>
+        </div>
+        <ul class="tools">
+          <li>Feishu Base</li>
+          <li>WeChat MP</li>
+          <li>Xiaohongshu Studio</li>
+          <li>Newrank</li>
+          <li>灰豚数据</li>
+          <li>剪映</li>
+          <li>Figma</li>
+          <li>Notion</li>
+        </ul>
+      </section>
+
+      <!-- 联系 -->
+      <section class="contact" id="contact">
+        <div class="section-head">
+          <h2>Get in Touch</h2>
+          <span class="rule"></span>
+        </div>
+        <p>简历随时可下载，也欢迎直接发邮件。</p>
+        <div class="link-row">
+          <a class="text-link" href="mailto:wudi.dd@example.com">发邮件给我</a>
+          <a class="text-link" href="../assets/files/wudi-resume.pdf" download="吴笛-简历.pdf">下载简历 PDF</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="wordmark">WUDI DD</span>
+        <span>© 2026 吴笛 · 运营作品集</span>
+        <span>杭州 / 可远程</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===== 引导屏（全屏覆盖） ===== -->
+<div class="guide" id="guide" role="button" tabindex="0" aria-label="点击显现WUDI的含义，再点击一次进入首页">
+  <video id="guideVideo" autoplay muted playsinline loop preload="auto" poster="../assets/video/intro-new-poster.jpg" aria-hidden="true">
+    <source src="../assets/video/intro-new.webm" type="video/webm">
+    <source src="../assets/video/intro-new.mp4" type="video/mp4">
+  </video>
+
+  <div class="words" aria-hidden="true">
+    <div class="word w1"><span class="num">01</span><span class="term">wise</span></div>
+    <div class="word w2"><span class="num">02</span><span class="term">understanding</span></div>
+    <div class="word w3"><span class="num">03</span><span class="term">dedicated</span></div>
+    <div class="word w4"><span class="num">04</span><span class="term">inspiring</span></div>
+  </div>
+
+  <div class="cue" aria-hidden="true">
+    <span class="cue-main" id="cueMain">TAP TO REVEAL</span>
+    <span class="cue-rule"></span>
+    <span class="cue-sub" id="cueSub"><span class="cue-dot"></span>轻触屏幕<span class="cue-dot"></span></span>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var guide  = document.getElementById('guide');
+  var video  = document.getElementById('guideVideo');
+  var cueMain= document.getElementById('cueMain');
+  var cueSub = document.getElementById('cueSub');
+  var words  = Array.prototype.slice.call(document.querySelectorAll('.word'));
+  var stage  = 0;              // 0 待揭词 / 1 已揭词 / 2 已进首页
+  var hideTimer = null;
+
+  function tryPlay(){
+    try{ var p = video.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+  tryPlay();
+
+  /* 依据视频 16:9 的 object-fit:cover 实际渲染框，定位词条到 WUDI 四字母下方。
+     字母中心横向 34% / 51% / 64% / 73%，纵向落在字母下缘约 74%。 */
+  function layoutWords(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var vr = 3840 / 2160;                 // 视频固有宽高比
+    var ratio = vw / vh;
+    if(ratio < 1.25){                     // 竖屏：切目录式排布，防横向裁切
+      guide.classList.add('tall');
+      words.forEach(function(w){ w.style.left=''; w.style.top=''; });
+      return;
+    }
+    guide.classList.remove('tall');
+    var cw, ch, ox=0, oy=0;
+    if(ratio > vr){ cw = vw; ch = vw / vr; oy = (vh - ch) / 2; }
+    else          { ch = vh; cw = vh * vr; ox = (vw - cw) / 2; }
+    /* 实测渲染帧中 WUDI 四字母中心：W 32.8% / U 49.9% / D 64.6% / I 74.5% */
+    var xs = [0.328, 0.499, 0.646, 0.745];
+    var y  = 0.755;
+    words.forEach(function(w,i){
+      w.style.left = (ox + xs[i] * cw) + 'px';
+      w.style.top  = (oy + y * ch) + 'px';
+    });
+  }
+
+  function revealWords(){
+    if(stage !== 0) return;
+    stage = 1;
+    guide.classList.add('revealed');
+    cueMain.textContent = 'TAP TO ENTER';
+    cueSub.innerHTML = '<span class="cue-dot"></span>轻触进入首页<span class="cue-dot"></span>';
+  }
+
+  function enterHome(){
+    if(stage !== 1) return;
+    stage = 2;
+    guide.classList.add('leaving');
+    try{ video.pause(); }catch(e){}
+    hideTimer = window.setTimeout(function(){ guide.style.display='none'; }, 620);
+  }
+
+  function advance(){ if(stage===0) revealWords(); else if(stage===1) enterHome(); }
+
+  guide.addEventListener('click', advance);
+  document.addEventListener('keydown', function(e){
+    if(guide.style.display === 'none') return;
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); advance(); }
+  });
+  try{ guide.focus({preventScroll:true}); }catch(e){ try{ guide.focus(); }catch(e2){} }
+
+  /* 跳过引导 → 直接首页 */
+  document.getElementById('btnHome').addEventListener('click', function(){
+    window.clearTimeout(hideTimer);
+    stage = 2;
+    guide.classList.add('leaving');
+    guide.style.display = 'none';
+    try{ video.pause(); }catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 重播引导 → 复位到阶段0 */
+  document.getElementById('btnReplay').addEventListener('click', function(){
+    window.clearTimeout(hideTimer);
+    guide.style.display = '';
+    guide.classList.remove('leaving','revealed');
+    stage = 0;
+    cueMain.textContent = 'TAP TO REVEAL';
+    cueSub.innerHTML = '<span class="cue-dot"></span>轻触屏幕<span class="cue-dot"></span>';
+    try{ video.currentTime = 0; }catch(e){}
+    tryPlay();
+    layoutWords();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  window.addEventListener('resize', layoutWords);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && stage < 2 && guide.style.display !== 'none') tryPlay();
+  });
+
+  /* 导航：切换下划线视觉 + 平滑滚动 */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav .nav a'));
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var target = document.getElementById(a.getAttribute('data-target'));
+      if(!target) return;
+      e.preventDefault();
+      links.forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  layoutWords();
+})();
+</script>
+
+</body>
+</html>

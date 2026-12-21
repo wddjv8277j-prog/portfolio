@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="900" viewBox="0 0 360 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="4" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.16  0 0 0 0 0.38  0.9 0.9 0.9 0 -0.55"/>
+    </filter>
+    <filter id="grain2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12 0.15" numOctaves="2" seed="4"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.90  0 0 0 0 1  0.8 0.8 0.8 0 -0.90"/>
+    </filter>
+  </defs>
+
+  <rect width="360" height="900" fill="#070c1f"/>
+
+  <!-- 深色底场 -->
+  <g filter="url(#soft)">
+    <ellipse cx="150" cy="60" rx="130" ry="150" fill="#101a3e" opacity="1"/>
+    <ellipse cx="270" cy="180" rx="120" ry="150" fill="#0b1330" opacity="1"/>
+    <ellipse cx="70" cy="330" rx="110" ry="140" fill="#15224c" opacity="0.9"/>
+    <ellipse cx="230" cy="500" rx="130" ry="160" fill="#0a1128" opacity="1"/>
+    <ellipse cx="60" cy="620" rx="110" ry="140" fill="#0d1533" opacity="1"/>
+    <ellipse cx="250" cy="790" rx="130" ry="150" fill="#101a3e" opacity="1"/>
+    <ellipse cx="120" cy="870" rx="120" ry="120" fill="#060b1d" opacity="1"/>
+  </g>
+
+  <!-- 彩色笔触 dabs（点缀） -->
+  <g filter="url(#soft2)">
+    <ellipse cx="90" cy="120" rx="46" ry="15" fill="#a8557e" opacity="0.75" transform="rotate(-22 90 120)"/>
+    <ellipse cx="205" cy="90" rx="40" ry="12" fill="#2e8ca3" opacity="0.7" transform="rotate(16 205 90)"/>
+    <ellipse cx="300" cy="150" rx="38" ry="11" fill="#8a6bb5" opacity="0.5" transform="rotate(-30 300 150)"/>
+    <ellipse cx="45" cy="230" rx="42" ry="12" fill="#3fb0c4" opacity="0.55" transform="rotate(28 45 230)"/>
+    <ellipse cx="180" cy="280" rx="50" ry="14" fill="#27407e" opacity="0.9" transform="rotate(-10 180 280)"/>
+    <ellipse cx="290" cy="330" rx="40" ry="12" fill="#c4708f" opacity="0.6" transform="rotate(24 290 330)"/>
+    <ellipse cx="90" cy="400" rx="46" ry="13" fill="#e0b64f" opacity="0.4" transform="rotate(-16 90 400)"/>
+    <ellipse cx="220" cy="430" rx="52" ry="15" fill="#15224c" opacity="1" transform="rotate(8 220 430)"/>
+    <ellipse cx="320" cy="470" rx="36" ry="11" fill="#2f9fae" opacity="0.6" transform="rotate(-26 320 470)"/>
+    <ellipse cx="60" cy="520" rx="44" ry="13" fill="#b35a7d" opacity="0.65" transform="rotate(18 60 520)"/>
+    <ellipse cx="180" cy="580" rx="48" ry="14" fill="#0c1230" opacity="1" transform="rotate(-6 180 580)"/>
+    <ellipse cx="290" cy="620" rx="40" ry="12" fill="#e5dcc6" opacity="0.35" transform="rotate(20 290 620)"/>
+    <ellipse cx="100" cy="680" rx="46" ry="13" fill="#3fb0c4" opacity="0.5" transform="rotate(-24 100 680)"/>
+    <ellipse cx="230" cy="720" rx="50" ry="14" fill="#a8557e" opacity="0.6" transform="rotate(14 230 720)"/>
+    <ellipse cx="320" cy="780" rx="38" ry="11" fill="#1b2a5e" opacity="1" transform="rotate(-18 320 780)"/>
+    <ellipse cx="130" cy="790" rx="44" ry="12" fill="#2e8ca3" opacity="0.55" transform="rotate(30 130 790)"/>
+    <ellipse cx="250" cy="860" rx="46" ry="13" fill="#c4708f" opacity="0.5" transform="rotate(-20 250 860)"/>
+    <ellipse cx="40" cy="860" rx="40" ry="12" fill="#4a6bb5" opacity="0.6" transform="rotate(12 40 860)"/>
+  </g>
+
+  <!-- 颗粒 -->
+  <rect width="360" height="900" filter="url(#grain)" opacity="0.55"/>
+  <rect width="360" height="900" filter="url(#grain2)" opacity="0.12"/>
+</svg>

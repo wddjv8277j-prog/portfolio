@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吴笛 DD · 个人网站</title>
+<meta name="description" content="吴笛（DD）的个人网站：项目经历、校园经历与个人技能。">
+<meta name="theme-color" content="#16a2c2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="吴笛 DD · 个人网站">
+<meta property="og:description" content="吴笛（DD）的个人网站：项目经历、校园经历与个人技能。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316a2c2'/%3E%3Cpath d='M16 5l3.2 7 7.6.9-5.7 5.1 1.6 7.5L16 21.6 9.3 25.5l1.6-7.5L5.2 12.9 12.8 12z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/img/hero-collage.jpg">
+<script>try{var t=localStorage.getItem("dd.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{const q=new URLSearchParams(location.search);if(q.get('skip')!=='1'&&(q.has('intro')||sessionStorage.getItem('wudi.fluid.seen')!=='1'))document.documentElement.classList.add('intro-pending')}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/intro.css">
+<style>
+.frontispiece .profile-lines{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:clamp(30px,4vw,48px) 0 0;container-type:inline-size;min-width:0;width:100%}
+.profile-lines>div{display:grid;grid-template-columns:4.25em max-content;align-items:baseline;white-space:nowrap;font-size:clamp(11px,4.8cqi,14px);line-height:1.65;color:var(--ink)}
+.profile-lines dt{font-size:.8em;letter-spacing:.07em;font-weight:700;color:var(--ink-2)}
+.profile-lines dd{margin:0;white-space:nowrap}
+@media screen{.frontispiece .index-rail{display:flex;flex-wrap:nowrap;grid-column:1/-1;justify-content:space-between;align-items:center;width:min(100%,400px);min-width:0;container-type:inline-size;gap:0}}
+.frontispiece .index-rail a{font-weight:750;white-space:nowrap;flex:none;gap:.3em;font-size:clamp(12px,5.65cqi,22px);min-height:44px}
+.frontispiece .index-rail a:before{height:2px;bottom:calc(50% - .8em);width:calc(100% - 1.15em);transform:scaleX(1);background:currentColor}
+.frontispiece .index-rail a:is(:hover,:focus-visible):before{transform:scaleX(1.1);background:var(--sky)}
+@media(min-width:901px){.frontispiece .profile-lines{margin-top:clamp(46px,6.5vh,76px)}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳转到主要内容</a>
+<div id="progress"></div>
+
+<aside id="sidebar">
+  <div>
+    <a class="brand" href="index.html" title="回到首页">
+      <span class="brand-mark">吴笛 <em>DD</em></span>
+      <span class="brand-sub">Portfolio · 2026</span>
+    </a>
+    <ul class="nav">
+      <li><a href="index.html" aria-current="page"><span>首页</span><span class="dash"></span><svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg></a></li>
+      <li><a href="about.html"><span>关于我</span><span class="dash"></span><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg></a></li>
+      <li><a href="work.html"><span>项目经历</span><span class="dash"></span><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg></a></li>
+      <li><a href="skills.html"><span>个人技能</span><span class="dash"></span><svg class="ico" aria-hidden="true"><use href="#i-spark"></use></svg></a></li>
+      <li><a href="contact.html"><span>联系我</span><span class="dash"></span><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+    </ul>
+  </div>
+  <div class="side-foot">
+    <span class="badge-live"><i></i> 求职中</span>
+    <div class="theme-row">
+      <label for="themeSelect">配色</label>
+      <select id="themeSelect" aria-label="切换配色">
+        <option value="light">浅色 · 青</option>
+        <option value="green">绿色 · 苔</option>
+        <option value="dark">深色 · 夜</option>
+        <option value="gray">灰色 · 素</option>
+      </select>
+    </div>
+    <a class="side-mail" href="mailto:13677368618@163.com" title="13677368618@163.com">写邮件 →</a>
+  </div>
+</aside>
+
+<div id="divider"></div>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <div class="frontispiece">
+    <header class="masthead reveal">
+      <h1>WUDI<span class="fullstop">.</span></h1>
+      <nav class="index-rail" aria-label="插画目录"><a href="about.html">关于我</a><a href="work.html">项目经历</a><a href="skills.html">个人技能</a></nav>
+      <dl class="profile-lines">
+        <div><dt>BASE</dt><dd>现居武汉 · 可远程</dd></div>
+        <div><dt>到岗</dt><dd>每周可到岗 5 天 · 实习 6 个月以上</dd></div>
+        <div><dt>FOCUS</dt><dd>运营 / 剪辑 / 策划 / 设计</dd></div>
+      </dl>
+      <a href="?intro=1" class="eyebrow" style="display:inline-block;margin-top:32px">重看开场</a>
+    </header>
+    <hr class="rule">
+
+    <header class="collage reveal">
+      <img class="collage-img" src="assets/img/hero-collage.jpg" alt="关于我、个人技能、项目经历与校园经历的插画导航">
+      <a class="zone zone-about" href="about.html" aria-label="关于我">
+        <span class="zone-frame" aria-hidden="true"><i class="zc tl"></i><i class="zc tr"></i><i class="zc bl"></i><i class="zc br"></i></span>
+        <span class="zone-label" aria-hidden="true"><b class="en">About me</b><small>关于我</small></span>
+      </a>
+      <a class="zone zone-skills" href="skills.html" aria-label="个人技能">
+        <span class="zone-frame" aria-hidden="true"><i class="zc tl"></i><i class="zc tr"></i><i class="zc bl"></i><i class="zc br"></i></span>
+        <span class="zone-label" aria-hidden="true"><b class="en">Skills</b><small>个人技能</small></span>
+      </a>
+      <a class="zone zone-work" href="work.html" aria-label="项目经历 / 校园经历">
+        <span class="zone-frame" aria-hidden="true"><i class="zc tl"></i><i class="zc tr"></i><i class="zc bl"></i><i class="zc br"></i></span>
+        <span class="zone-label" aria-hidden="true"><b class="en">Experience</b><small>项目 / 校园经历</small></span>
+      </a>
+    </header>
+    </div>
+
+    <section class="welcome reveal">
+      <button class="hello-tap" type="button" data-hello aria-label="点一下，换一句话">
+        <span class="hello-tap-ico" aria-hidden="true">✎</span>
+        <span class="hello-tap-text" data-hello-text>保持热爱，自有光芒</span>
+        <span class="hello-tap-hint" aria-hidden="true">tap</span>
+      </button>
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="num">01</span>
+        <svg class="ico h-icon" aria-hidden="true" style="width:1.2em;height:1.2em"><use href="#i-layers"></use></svg>
+        <h2 class="en" style="font-size:1.8rem">Recent work</h2>
+        <span class="rule"></span>
+        <a class="eyebrow" href="work.html">全部经历 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+
+      <div class="case-grid">
+        <a class="card case-card reveal" href="case-xhs.html">
+          <div class="case-flex">
+            <div class="case-thumb thumb-a"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg></div>
+            <div class="case-info">
+              <h3>小红书个人账号独立运营</h3>
+              <div class="date">2026.12.04 — 至今</div>
+              <p class="metric">零投流 · 近 30 天五项指标均超 99% 同类 · 累计观看 3.4 万 · 单条最高 1 万+ 浏览 / 1,500+ 赞</p>
+              <span class="view">查看项目</span>
+            </div>
+          </div>
+          <div class="case-tags">
+            <span class="chip static">项目经历</span><span class="chip static">小红书</span><span class="chip static">账号运营</span>
+          </div>
+        </a>
+
+        <a class="card case-card reveal" href="case-cs.html">
+          <div class="case-flex">
+            <div class="case-thumb thumb-e"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"></use></svg></div>
+            <div class="case-info">
+              <h3>创赛视觉设计：路演与项目申报</h3>
+              <div class="date">2025.07 — 至今</div>
+              <p class="metric">路演 PPT 设计、科研绘图复现、视频剪辑与展位物料制作 · 累计交付 4 单，收入 6,000+ 元</p>
+              <span class="view">查看项目</span>
+            </div>
+          </div>
+          <div class="case-tags">
+            <span class="chip static">项目经历</span><span class="chip static">PPT 定制</span><span class="chip static">设计</span>
+          </div>
+        </a>
+
+        <a class="card case-card reveal" href="case-ipr.html">
+          <div class="case-flex">
+            <div class="case-thumb thumb-d"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg></div>
+            <div class="case-info">
+              <h3>湖北省知识产权局活动宣传视频</h3>
+              <div class="date">2026.01 — 2026.03</div>
+              <p class="metric">独立采编拍摄与剪辑 · 经省局和受访者双方审核后，在微信视频号与抖音号发布</p>
+              <span class="view">查看项目</span>
+            </div>
+          </div>
+          <div class="case-tags">
+            <span class="chip static">项目经历</span><span class="chip static">宣传视频</span><span class="chip static">剪辑</span>
+          </div>
+        </a>
+      </div>
+
+      <a class="btn-wide" href="work.html" style="margin-top:1.1rem">查看全部 6 段经历 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="num">02</span>
+        <h2 style="font-size:1.8rem">常用工具</h2>
+        <span class="rule"></span>
+        <a class="eyebrow" href="skills.html">技能明细 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <div class="chips reveal" data-tap-chips>
+        <span class="chip static" data-tap>Photoshop</span>
+        <span class="chip static" data-tap>Illustrator</span>
+        <span class="chip static" data-tap>Canva 可画</span>
+        <span class="chip static" data-tap>PowerPoint</span>
+        <span class="chip static" data-tap>Premiere Pro</span>
+        <span class="chip static" data-tap>After Effects</span>
+        <span class="chip static" data-tap>剪映</span>
+        <span class="chip static" data-tap>即梦 AI</span>
+        <span class="chip static" data-tap>小云雀</span>
+        <span class="chip static" data-tap>秀米</span>
+        <span class="chip static" data-tap>135 编辑器</span>
+        <span class="chip static" data-tap>Excel</span>
+      </div>
+    </section>
+
+    <div class="note reveal" style="margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
+      <p style="margin:0">可每周到岗 5 天，实习 6 个月以上。欢迎通过邮件联系。</p>
+      <span class="btn-row">
+        <a class="btn primary" href="contact.html">联系我</a>
+        <a class="btn ghost" href="assets/files/wudi-resume-1221.pdf" download="吴笛简历-13677368618.pdf">下载简历</a>
+      </span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="inner">
+      <div class="paper-cols">
+        <div>
+          <h4>站内</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">关于我</a></li>
+            <li><a href="work.html">项目经历</a></li>
+            <li><a href="skills.html">个人技能</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系方式</h4>
+          <ul>
+            <li><a href="mailto:13677368618@163.com">13677368618@163.com</a></li>
+            <li><a href="contact.html">电话 / 邮件</a></li>
+            <li><span>武汉 · 可远程</span></li>
+            <li><a href="assets/files/wudi-resume-1221.pdf" download="吴笛简历-13677368618.pdf">下载简历</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 吴笛 DD</span>
+        <span>按 <b>T</b> 切换配色</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<button id="toTop" type="button" aria-label="回到顶部"><svg class="ico" aria-hidden="true"><use href="#i-up"></use></svg></button>
+
+<script src="assets/js/opening.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/ambient.js"></script>
+</body>
+</html>
