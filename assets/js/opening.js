@@ -39,7 +39,7 @@
     phase = 1;
     const initials = [...tap.querySelectorAll('b')], before = initials.map(el=>el.getBoundingClientRect());
     dialog.classList.add('read');
-    tap.querySelector('.action').textContent='进入作品集 ↗';
+    tap.querySelector('.action').textContent='进入作品集';
     tap.setAttribute('aria-label',words.join(', ')+'。进入作品集');
     if (!still) initials.forEach((el,i)=>{
       const a=before[i], b=el.getBoundingClientRect();

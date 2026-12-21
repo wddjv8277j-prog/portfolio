@@ -27,8 +27,7 @@ body,.opening,#sidebar{background:var(--paper);color:var(--ink)}
 .frontispiece .collage-img{aspect-ratio:1086/1448;object-fit:contain}
 .index-rail{display:grid;margin:clamp(30px,5vh,64px) 0 0;width:min(100%,365px);border-top:1px solid var(--line)}
 .index-rail a{display:flex;position:relative;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink);font-weight:500}
-.index-rail a:before{transform:scaleX(0)}.index-rail a:after{content:'↗';font:20px Arial;transition:transform .22s var(--ease-base)}
-.index-rail a:is(:hover,:focus-visible):after{transform:translate(3px,-3px)}.index-rail a:is(:hover,:focus-visible):before{transform:scaleX(1)}
+.index-rail a:before{transform:scaleX(0)}.index-rail a:is(:hover,:focus-visible):after{transform:translate(3px,-3px)}.index-rail a:is(:hover,:focus-visible):before{transform:scaleX(1)}
 .frontispiece .masthead-meta{margin-top:28px;display:grid;gap:6px}.frontispiece .masthead-meta>div{display:flex;align-items:baseline;gap:12px}.masthead-meta .k{width:50px;color:var(--ink-2);font-size:11px;letter-spacing:.08em}.masthead-meta .v{font-size:14px}
 .frontispiece .masthead>a.eyebrow{letter-spacing:.04em;color:var(--ink-2);font-weight:400;border-bottom:1px solid var(--line);margin-top:20px!important}
 .collage .zone:hover,.collage .zone:focus-visible{background:rgba(10,12,17,.09)}.collage .zone-label{color:var(--paper);padding:12px 16px;background:var(--ink);transition:opacity .18s,transform .28s var(--ease-base)}.zone-label small{color:inherit}.collage .zone:focus-visible .zone-label{opacity:1;transform:none}
