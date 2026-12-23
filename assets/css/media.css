@@ -395,3 +395,56 @@
   .media-figure > button { aspect-ratio: auto; }
   .media-figure img { height: auto; }
 }
+
+/* ---------- 技能页视频区块 ---------- */
+.skill-item-body .skill-video-block {
+  margin-top: 28px;
+}
+.skill-video-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.skill-video-head span {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--sky-text);
+}
+.skill-video-head b {
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+.skill-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.skill-video-figure {
+  margin: 0;
+  min-width: 0;
+}
+.skill-video-figure video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #0c1520;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.skill-video-figure figcaption {
+  padding-top: 10px;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .skill-video-grid { grid-template-columns: 1fr; }
+}
