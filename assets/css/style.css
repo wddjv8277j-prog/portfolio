@@ -887,6 +887,7 @@ a.case-card:hover { border-color: var(--ink); background: var(--paper-2); }
   color: var(--ink); text-decoration: none; transition: border-color .3s var(--ease-base), background .3s var(--ease-base);
 }
 .press-link:hover { border-color: var(--ink); background: var(--paper-2); }
+.press-link.is-static:hover { border-color: var(--line); background: var(--paper); }
 .press-link .pl-k {
   flex: none; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em;
   padding: .1rem var(--sp-3); border: 1px solid var(--sky); color: var(--sky-text); white-space: nowrap;
