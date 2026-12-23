@@ -397,8 +397,12 @@
 }
 
 /* ---------- 技能页视频区块 ---------- */
+.skill-links.stacked { grid-template-columns: minmax(0, 1fr); }
 .skill-item-body .skill-video-block {
   margin-top: 28px;
+}
+.skill-item-body .skill-group .skill-video-block {
+  margin-top: 12px;
 }
 .skill-video-head {
   display: flex;
